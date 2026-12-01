@@ -1,0 +1,496 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080a0e;
+    color: #dce1e8;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 65px;
+    border-bottom: 1px solid #242a33;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+}
+
+.brand {
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: #a92e38;
+}
+
+.system-status {
+    font-size: 10px;
+    color: #8bba9b;
+    letter-spacing: 2px;
+}
+
+.container {
+    width: 86%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #a9323c;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    line-height: 0.95;
+    letter-spacing: 5px;
+}
+
+h1 span {
+    color: #a9323c;
+}
+
+.subtitle {
+    margin: 25px 0;
+    color: #87909e;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+button {
+    background: #a9323c;
+    border: none;
+    padding: 15px 27px;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d04753;
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#dashboard {
+    padding: 65px 0;
+}
+
+.welcome h2 {
+    font-size: 35px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.welcome p:last-child {
+    color: #7f8998;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 35px 0 55px;
+}
+
+.stat, .card, .mission, .details {
+    background: #11151c;
+    border: 1px solid #252d38;
+    padding: 25px;
+}
+
+.stat small, .card span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #87909e;
+}
+
+.stat h3 {
+    font-size: 30px;
+    margin-top: 12px;
+    color: #bd4550;
+}
+
+.section-title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.card {
+    cursor: pointer;
+    transition: 0.3s;
+    min-height: 150px;
+}
+
+.card:hover {
+    border-color: #a9323c;
+    background: #19151a;
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    margin: 18px 0 10px;
+    font-size: 17px;
+}
+
+.card p, .mission p {
+    color: #8993a1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mission {
+    margin-top: 35px;
+    border-left: 3px solid #a9323c;
+}
+
+.mission h2 {
+    margin-bottom: 15px;
+}
+
+.mission button {
+    margin-top: 20px;
+}
+
+.details {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+footer {
+    border-top: 1px solid #242a33;
+    padding: 25px;
+    text-align: center;
+    color: #626d7a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 650px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .topbar {
+        padding: 0 4%;
+    }
+}
+
+.radar-section {
+    margin-top: 35px;
+    padding: 30px;
+    background: #11151c;
+    border: 1px solid #252d38;
+    text-align: center;
+}
+
+.radar {
+    width: 240px;
+    height: 240px;
+    margin: 30px auto;
+    border-radius: 50%;
+    border: 1px solid #8bba9b;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(90deg, transparent 49.5%, #385344 50%, transparent 50.5%),
+        linear-gradient(0deg, transparent 49.5%, #385344 50%, transparent 50.5%),
+        repeating-radial-gradient(circle, transparent 0 38px, #385344 39px 40px);
+}
+
+.radar-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 290deg,
+        rgba(85, 180, 120, 0.05) 320deg,
+        rgba(85, 180, 120, 0.5) 360deg
+    );
+    animation: radarRotate 4s linear infinite;
+}
+
+@keyframes radarRotate {
+    to { transform: rotate(360deg); }
+}
+
+.radar-point {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #bd4550;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #bd4550;
+}
+
+.point-one { top: 35%; left: 65%; }
+.point-two { top: 60%; left: 30%; }
+.point-three { top: 25%; left: 35%; }
+
+.radar-status {
+    color: #8bba9b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.radar-note {
+    margin-top: 10px;
+    color: #687483;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.global-map {
+    margin-top: 35px;
+    padding: 25px;
+    background: #11151c;
+    border: 1px solid #303943;
+}
+
+.map-description {
+    color: #8993a1;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.world-map {
+    height: 300px;
+    margin-top: 25px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #34463e;
+    background-color: #0b1716;
+    background-image:
+        linear-gradient(rgba(90,130,110,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,130,110,.12) 1px, transparent 1px),
+        radial-gradient(ellipse at 30% 40%, #294039 0%, transparent 35%),
+        radial-gradient(ellipse at 70% 55%, #253b34 0%, transparent 38%);
+    background-size: 30px 30px, 30px 30px, auto, auto;
+}
+
+.station {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    padding: 0;
+    background: #a9323c;
+    border: 2px solid #e58b91;
+    box-shadow: 0 0 18px #a9323c;
+    z-index: 2;
+}
+
+.station:hover {
+    transform: scale(1.2);
+}
+
+.antarctica {
+    left: 48%;
+    bottom: 15%;
+}
+
+.atlantic {
+    left: 43%;
+    top: 36%;
+}
+
+.pacific {
+    right: 18%;
+    top: 45%;
+}
+
+.map-label {
+    position: absolute;
+    left: 15px;
+    bottom: 12px;
+    color: #8bba9b;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.station-list {
+    margin-top: 20px;
+    line-height: 2.5;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #aeb9c3;
+}
+
+.terminal-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #11151c;
+    border: 1px solid #303943;
+}
+
+.terminal-screen {
+    margin-top: 20px;
+    padding: 25px;
+    background: #050907;
+    border: 1px solid #345440;
+    font-family: monospace;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.terminal-green {
+    color: #8bba9b;
+    font-size: 12px;
+}
+
+.cipher-message {
+    color: #d6dce3;
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.terminal-hint {
+    color: #a9323c;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.terminal-screen input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #101a15;
+    border: 1px solid #52735c;
+    color: white;
+    outline: none;
+}
+
+.terminal-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #11151c;
+    border: 1px solid #303943;
+}
+
+.terminal-screen {
+    margin-top: 20px;
+    padding: 25px;
+    background: #050907;
+    border: 1px solid #345440;
+    font-family: monospace;
+    line-height: 2;
+}
+
+.terminal-green {
+    color: #8bba9b;
+    font-size: 12px;
+}
+
+.cipher-message {
+    color: #d6dce3;
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.terminal-hint {
+    color: #a9323c;
+    font-size: 11px;
+    margin: 15px 0;
+}
+
+.terminal-screen input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #101a15;
+    border: 1px solid #52735c;
+    color: white;
+}
+
+.terminal-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #11151c;
+    border: 1px solid #303943;
+}
+
+.terminal-screen {
+    margin-top: 20px;
+    padding: 25px;
+    background: #050907;
+    border: 1px solid #345440;
+    font-family: monospace;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.terminal-green {
+    color: #8bba9b;
+    font-size: 12px;
+}
+
+.cipher-message {
+    color: #d6dce3;
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.terminal-hint {
+    color: #a9323c;
+    font-size: 11px;
+    margin: 15px 0;
+}
+
+.terminal-screen input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #101a15;
+    border: 1px solid #52735c;
+    color: white;
+}

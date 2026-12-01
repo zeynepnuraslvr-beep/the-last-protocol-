@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LAST PROTOCOL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">T<span>LP</span> / RESEARCH DIVISION</div>
+    <div class="system-status">● SYSTEM ONLINE</div>
+</div>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">CLASSIFIED ACCESS // 001</p>
+        <h1>THE LAST<br><span>PROTOCOL</span></h1>
+        <p class="subtitle">THE TRUTH IS BURIED IN DATA.</p>
+
+        <button onclick="enterSystem()">ACCESS THE SYSTEM →</button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+
+        <div class="welcome">
+            <p class="eyebrow">RESEARCHER ACCESS GRANTED</p>
+            <h2>COMMAND CENTER</h2>
+            <p>Welcome back, Researcher.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <small>ACTIVE CASES</small>
+                <h3>04</h3>
+            </div>
+            <div class="stat">
+                <small>CLASSIFIED FILES</small>
+                <h3>17</h3>
+            </div>
+            <div class="stat">
+                <small>SECURITY LEVEL</small>
+                <h3>03</h3>
+            </div>
+<div class="stat">
+    <small>RESEARCH CREDITS</small>
+    <h3 id="credits">000</h3>
+</div>
+
+        </div>
+
+        <h3 class="section-title">RESEARCH DIVISIONS</h3>
+
+        <div class="cards">
+            <div class="card" onclick="openResearch('ASTRONOMY')">
+                <span>01 / COSMOS</span>
+                <h3>ASTRONOMY</h3>
+                <p>Deep space and unexplained signals.</p>
+            </div>
+
+            <div class="card" onclick="openResearch('NEUROSCIENCE')">
+                <span>02 / HUMAN MIND</span>
+                <h3>NEUROSCIENCE</h3>
+                <p>Memory, sleep and brain activity.</p>
+            </div>
+
+            <div class="card" onclick="openResearch('ARTIFICIAL INTELLIGENCE')">
+                <span>03 / MACHINE</span>
+                <h3>ARTIFICIAL INTELLIGENCE</h3>
+                <p>Predictive systems and algorithms.</p>
+            </div>
+
+            <div class="card" onclick="openResearch('PSYCHOLOGY')">
+                <span>04 / BEHAVIOR</span>
+                <h3>PSYCHOLOGY</h3>
+                <p>Human perception and decisions.</p>
+            </div>
+        </div>
+
+        <div class="mission">
+            <p class="eyebrow">CURRENT MISSION / TL-001</p>
+            <h2>THE SILENT SIGNAL</h2>
+            <p>An unidentified signal has been detected at an Antarctic research station.</p>
+            <button onclick="startMission()">OPEN MISSION →</button>
+        </div>
+
+<div class="radar-section">
+    <p class="eyebrow">GLOBAL MONITORING / LIVE</p>
+    <h2> SIGNAL TRACKING</h2>
+
+    <div class="radar">
+        <div class="radar-sweep"></div>
+        <div class="radar-point point-one"></div>
+        <div class="radar-point point-two"></div>
+        <div class="radar-point point-three"></div>
+    </div>
+
+    <p class="radar-status">● 3 ANOMALOUS SIGNALS DETECTED</p>
+    <p class="radar-note">SIMULATED MONITORING DATA</p>
+</div>
+
+<div class="archive-section">
+    <p class="eyebrow">RESTRICTED DATABASE / LEVEL 03</p>
+    <h2>CLASSIFIED ARCHIVES</h2>
+
+    <div class="archive-list">
+
+        <div class="archive-card" onclick="openFile(1)">
+            <span>FILE 001 / ASTROPHYSICS</span>
+            <h3>THE ANTARCTIC SIGNAL</h3>
+            <p>Unknown electromagnetic transmission.</p>
+        </div>
+
+        <div class="archive-card" onclick="openFile(2)">
+            <span>FILE 002 / NEUROSCIENCE</span>
+            <h3>HUMAN MEMORY</h3>
+            <p>Experimental memory research records.</p>
+        </div>
+
+        <div class="archive-card" onclick="openFile(3)">
+            <span>FILE 003 / ARTIFICIAL INTELLIGENCE</span>
+            <h3>THE PREDICTION</h3>
+            <p>Machine learning anomaly report.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="global-map">
+    <p class="eyebrow">GLOBAL INTELLIGENCE NETWORK</p>
+    <h2>GLOBAL MONITORING MAP</h2>
+    <p class="map-description">SELECT A RESEARCH STATION</p>
+
+    <div class="world-map">
+        <button class="station antarctica"
+            onclick="showStation('antarctica')">01</button>
+
+        <button class="station atlantic"
+            onclick="showStation('atlantic')">02</button>
+
+        <button class="station pacific"
+            onclick="showStation('pacific')">03</button>
+
+        <div class="map-label">EARTH / 2049</div>
+    </div>
+
+    <div class="station-list">
+        <p>● 01 ANTARCTICA — ACTIVE</p>
+        <p>● 02 NORTH ATLANTIC — MONITORING</p>
+        <p>● 03 PACIFIC — ACTIVE</p>
+    </div>
+</div>
+
+<div class="terminal-section">
+    <p class="eyebrow">SECURITY DIVISION / ENCRYPTED</p>
+    <h2>ENCRYPTED TERMINAL</h2>
+
+    <div class="terminal-screen">
+        <p class="terminal-green">> SECURE CONNECTION ESTABLISHED</p>
+        <p class="terminal-green">> ENCRYPTED MESSAGE FOUND</p>
+        <br>
+        <p>MESSAGE ID: 001</p>
+        <p>ENCRYPTION: CAESAR CIPHER</p>
+        <br>
+        <p class="cipher-message">WKHB DUH ZDWFKLQJ</p>
+        <br>
+        <p class="terminal-hint">HINT: SHIFT EACH LETTER 3 POSITIONS BACK.</p>
+        <input id="cipherAnswer" placeholder="DECRYPT MESSAGE...">
+        <button onclick="solveCipher()">DECRYPT</button>
+        <p id="cipherResult"></p>
+    </div>
+</div>
+
+
+
+        <div id="details" class="details hidden"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    THE LAST PROTOCOL © 2049 · ALL RECORDS CLASSIFIED
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
